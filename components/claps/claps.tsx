@@ -15,7 +15,7 @@ enum ReactionClass {
 type IClapsFixedProps = "left" | "center" | "right";
 
 export type IClapsProps = {
-  key?: string;
+  id?: string;
   fixed?: IClapsFixedProps;
   replyUrl?: string;
   replyCount?: number | string;
@@ -26,7 +26,7 @@ export type IClapsProps = {
 };
 
 export default function Claps({
-  key,
+  id,
   fixed,
   replyUrl,
   replyCount,
@@ -73,7 +73,7 @@ export default function Claps({
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ score, key }),
+          body: JSON.stringify({ score, id }),
         });
 
         if (!response.ok) {
