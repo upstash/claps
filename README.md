@@ -70,7 +70,7 @@ The options can be passed as React props
 
 | key           | type                        | default      |
 | ------------- | --------------------------- | ------------ |
-| `key?`        | `string`                    |              |
+| `id?`         | `string`                    |              |
 | `fixed?`      | `"left", "center", "right"` |              |
 | `replyUrl?`   | `string`                    |              |
 | `replyCount?` | `string`                    |              |
@@ -79,7 +79,7 @@ The options can be passed as React props
 | `iconReply?`  | `null, React.ReactElement`  |              |
 
 > Url of the page is being used as the key/identity to keep the claps count. You
-> can override this giving the `key` attribute.
+> can override this giving the `id` attribute.
 
 ### 5. Create API
 

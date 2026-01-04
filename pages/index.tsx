@@ -17,7 +17,7 @@ export default function Home() {
   if (!ready) return null;
 
   return (
-    <div className="min-h-screen bg-zinc-100 py-20 px-6">
+    <div className="min-h-screen bg-zinc-100 px-6 py-20">
       <main className="m-auto max-w-screen-sm">
         <header>
           <h1 className="text-4xl font-bold">
@@ -35,6 +35,7 @@ export default function Home() {
 
         <div className="mt-8">
           <Claps
+            id="test-123"
             fixed={fixed === "default" ? undefined : fixed}
             replyUrl={replyUrl}
             replyCount={12}

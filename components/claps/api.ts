@@ -9,10 +9,10 @@ export default function createClapsAPI({ maxClaps = MAX_CLAPS }: OptionProps) {
 
   return async function (req: NextApiRequest, res: NextApiResponse) {
     const method = req.method;
-    const { score, key } = req.body;
+    const { score, id } = req.body;
 
     const RAW_IP = getIP(req);
-    const KEY = generateKey(req, key);
+    const KEY = generateKey(req, id);
     const HASH_IP = generateHash(RAW_IP);
 
     try {

@@ -10,9 +10,9 @@ export function generateHash(ip: string) {
   return createHash("sha256").update(ip).digest("base64");
 }
 
-export function generateKey(req: NextApiRequest, key: string) {
-  if (key) {
-    return `CLAP:${key}`;
+export function generateKey(req: NextApiRequest, id: string) {
+  if (id) {
+    return `CLAP:${id}`;
   }
 
   const referer = new URL(req.headers.referer as string);
