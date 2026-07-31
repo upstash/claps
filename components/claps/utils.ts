@@ -1,8 +1,10 @@
 import { NextApiRequest } from "next";
 import { Redis } from "@upstash/redis";
 import { createHash } from "crypto";
+import { addTelemetry } from "./telemetry";
 
 const redis = Redis.fromEnv();
+addTelemetry(redis);
 
 export const MAX_CLAPS = 30;
 

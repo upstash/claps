@@ -1,11 +1,13 @@
 import { Redis } from "@upstash/redis";
 import { NextApiRequest, NextApiResponse } from "next";
 import { getData, generateKey, getIP, generateHash, MAX_CLAPS } from "./utils";
+import { addTelemetry } from "./telemetry";
 
 type OptionProps = { maxClaps?: number };
 
 export default function createClapsAPI({ maxClaps = MAX_CLAPS }: OptionProps) {
   const redis = Redis.fromEnv();
+  addTelemetry(redis);
 
   return async function (req: NextApiRequest, res: NextApiResponse) {
     const method = req.method;
